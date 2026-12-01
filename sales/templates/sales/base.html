@@ -1,0 +1,28 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Дүкен сатылымын талдау{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'logs/css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/shop/">ShopStat</a>
+        <nav>
+            <a href="/shop/">Басты бет</a>
+            <a href="/shop/sales/">Сатылымдар</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        ShopStat — Дүкен сатылымын талдау жобасы
+    </footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+
+{% extends "logs/base.html" %}
+
+{% block title %}Талдау · SecLog Analyzer{% endblock %}
+
+{% block content %}
+<h1>Pandas талдауы</h1>
+
+<section class="cards">
+    <div class="card">
+        <span class="card-num">{{ stats.total }}</span>
+        <span class="card-label">Барлық оқиға</span>
+    </div>
+    <div class="card card-danger">
+        <span class="card-num">{{ stats.critical }}</span>
+        <span class="card-label">Критикалық</span>
+    </div>
+    <div class="card">
+        <span class="card-num">{{ stats.failed_logins }}</span>
+        <span class="card-label">Сәтсіз кіру</span>
+    </div>
+    <div class="card">
+        <span class="card-num">{{ stats.unique_ips }}</span>
+        <span class="card-label">Бірегей IP</span>
+    </div>
+</section>
+
+{# Төмендегі кестелерді DataFrame.to_html() жасайды #}
+<section class="grid">
+    <div class="panel">
+        <h2>Оқиға түрлері</h2>
+        {{ type_table|safe }}
+    </div>
+    <div class="panel">
+        <h2>Қауіптілік деңгейлері</h2>
+        {{ severity_table|safe }}
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Ең белсенді IP мекенжайлары</h2>
+    {{ ips_table|safe }}
+</section>
+
+<section class="panel">
+    <h2>Brute-force күдікті IP мекенжайлар</h2>
+
+    <form method="get" class="filters">
+        <label>Сәтсіз әрекеттің шегі
+            <input type="number" name="threshold"
+                   value="{{ threshold }}" min="1" max="1000">
+        </label>
+        <button type="submit">Қайта есептеу</button>
+    </form>
+
+    {{ suspicious_table|safe }}
+</section>
+{% endblock %}

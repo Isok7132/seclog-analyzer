@@ -1,0 +1,50 @@
+{% extends "logs/base.html" %}
+{% load static %}
+
+{% block title %}Басты бет · Дүкен сатылымы{% endblock %}
+
+{% block content %}
+<h1>Дүкен сатылымын талдау панелі</h1>
+
+<section class="cards">
+    <div class="card">
+        <span class="card-num">{{ total }}</span>
+        <span class="card-label">Барлық сатылым</span>
+    </div>
+
+    <div class="card">
+        <span class="card-num">{{ revenue }}</span>
+        <span class="card-label">Жалпы түсім</span>
+    </div>
+
+    <div class="card">
+        <span class="card-num">{{ top_category }}</span>
+        <span class="card-label">Үздік санат</span>
+    </div>
+</section>
+
+<section class="grid-2">
+    <div class="panel">
+        <h2>Қауіпсіздік деңгейлері</h2>
+        <img class="chart"
+             src="{% static charts.by_severity %}?v={{ stamp }}"
+             alt="Қауіпсіздік деңгейі бойынша үлес диаграммасы">
+    </div>
+
+    <div class="panel">
+        <h2>Оқиғалар динамикасы</h2>
+        <img class="chart"
+             src="{% static charts.per_day %}?v={{ stamp }}"
+             alt="Күн сайынғы оқиғалар саны графигі">
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Brute-force күдігі бар IP мекенжайлар</h2>
+    {{ suspicious_table|safe }}
+    <p class="hint">
+        <a href="{% url 'analytics' %}">Толық талдауды ашу →</a>
+    </p>
+</section>
+
+{% endblock %}

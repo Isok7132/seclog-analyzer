@@ -1,0 +1,61 @@
+
+{% extends "sales/base.html" %}
+
+{% block title %}Басты бет · ShopStat{% endblock %}
+
+{% block content %}
+
+<h1>Дүкен сатылымын талдау панелі</h1>
+
+<section class="cards">
+
+    <div class="card">
+        <span class="card-num">{{ total }}</span>
+        <span class="card-label">Барлық сатылым</span>
+    </div>
+
+    <div class="card">
+        <span class="card-num">{{ revenue }} ₸</span>
+        <span class="card-label">Жалпы түсім</span>
+    </div>
+
+    <div class="card">
+        <span class="card-num">{{ top_category }}</span>
+        <span class="card-label">Үздік санат</span>
+    </div>
+
+</section>
+
+<section class="panel">
+    <h2>Соңғы сатылымдар</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Тауар коды</th>
+                <th>Санаты</th>
+                <th>Арна</th>
+                <th>Саны</th>
+                <th>Түсім</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.sku }}</td>
+                <td>{{ sale.category }}</td>
+                <td>{{ sale.channel }}</td>
+                <td>{{ sale.qty }}</td>
+                <td>{{ sale.amount }} ₸</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Сатылым деректері жоқ.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

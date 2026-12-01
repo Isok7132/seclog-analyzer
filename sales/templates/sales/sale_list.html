@@ -1,0 +1,44 @@
+
+{% extends "sales/base.html" %}
+
+{% block title %}Сатылымдар · ShopStat{% endblock %}
+
+{% block content %}
+
+<h1>Сатылымдар тізімі</h1>
+
+<section class="panel">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Тауар коды</th>
+                <th>Санаты</th>
+                <th>Сату арнасы</th>
+                <th>Саны</th>
+                <th>Түсім</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>
+                    <a href="/shop/sales/{{ sale.sku }}/">
+                        {{ sale.sku }}
+                    </a>
+                </td>
+                <td>{{ sale.category }}</td>
+                <td>{{ sale.channel }}</td>
+                <td>{{ sale.qty }}</td>
+                <td>{{ sale.amount }} ₸</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Сатылым деректері жоқ.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

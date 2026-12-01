@@ -1,0 +1,40 @@
+
+{% extends "logs/base.html" %}
+
+{% block title %}CSV жүктеу · SecLog Analyzer{% endblock %}
+
+{% block content %}
+<h1>Журналды CSV файлынан жүктеу</h1>
+
+<div class="panel">
+    <p>
+        Файл UTF-8 кодтауында болып, мына бағандарды қамтуы тиіс:
+        <code>timestamp, source_ip, username, event_type, severity, message</code>.
+        Уақыт форматы:
+        <code>2026-10-05 14:30:00</code>.
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Жүктеу және тазалау</button>
+    </form>
+</div>
+
+{% if report %}
+<div class="panel">
+    <h2>Тазалау есебі</h2>
+    <table class="table">
+        <tbody>
+            <tr><td>Файлдағы барлық жол</td><td>{{ report.total }}</td></tr>
+            <tr><td>Уақыты жарамсыз</td><td>{{ report.invalid_timestamp }}</td></tr>
+            <tr><td>IP мекенжайы жарамсыз</td><td>{{ report.invalid_ip }}</td></tr>
+            <tr><td>Оқиға түрі жарамсыз</td><td>{{ report.invalid_event_type }}</td></tr>
+            <tr><td>Қауіптілік деңгейі жарамсыз</td><td>{{ report.invalid_severity }}</td></tr>
+            <tr><td>Қайталанған жол</td><td>{{ report.duplicates }}</td></tr>
+            <tr><td><b>Базаға сақталды</b></td><td><b>{{ report.saved }}</b></td></tr>
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

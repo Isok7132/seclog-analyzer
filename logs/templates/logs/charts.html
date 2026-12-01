@@ -1,0 +1,31 @@
+{% extends "logs/base.html" %}
+{% load static %}
+
+{% block title %}Графиктер · SecLog Analyzer{% endblock %}
+
+{% block content %}
+<h1>Matplotlib графиктері</h1>
+
+<p class="hint">
+    Графиктер әр ашылғанда қайта салынып,
+    <code>logs/static/logs/charts/</code> қалтасына PNG ретінде сақталады.
+</p>
+
+<section class="grid-2">
+    <div class="panel">
+        <img class="chart" src="{% static charts.by_type %}?v={{ stamp }}" alt="Оқиғалар түрі бойынша бағаналы график">
+    </div>
+
+    <div class="panel">
+        <img class="chart" src="{% static charts.by_severity %}?v={{ stamp }}" alt="Қауіптілік деңгейі бойынша диаграмма">
+    </div>
+
+    <div class="panel">
+        <img class="chart" src="{% static charts.per_day %}?v={{ stamp }}" alt="Күн сайынғы оқиғалар графигі">
+    </div>
+
+    <div class="panel">
+        <img class="chart" src="{% static charts.top_ips %}?v={{ stamp }}" alt="Ең белсенді IP мекенжайлары графигі">
+    </div>
+</section>
+{% endblock %}

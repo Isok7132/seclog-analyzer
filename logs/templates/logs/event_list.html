@@ -1,0 +1,54 @@
+
+{% extends "logs/base.html" %}
+
+{% block title %}Қауіпсіздік оқиғалары{% endblock %}
+
+{% block content %}
+<h1>Қауіпсіздік оқиғалары</h1>
+
+<div class="panel">
+    <h2>Оқиғалар тізімі</h2>
+
+    <p>Барлық оқиғалар саны: {{ total }}</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Уақыты</th>
+                <th>IP</th>
+                <th>Пайдаланушы</th>
+                <th>Түрі</th>
+                <th>Деңгейі</th>
+                <th>Қаралды</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for event in events %}
+            <tr>
+                <td>
+                    <a href="{% url 'event_detail' event.pk %}">
+                        {{ event.timestamp|date:"d.m.Y H:i" }}
+                    </a>
+                </td>
+                <td>{{ event.source_ip }}</td>
+                <td>{{ event.username }}</td>
+                <td>{{ event.event_type_label }}</td>
+                <td>
+                    <span class="badge sev-{{ event.severity }}">
+                        {{ event.severity_label }}
+                    </span>
+                </td>
+                <td>
+                    {% if event.is_reviewed %}✓{% else %}–{% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Оқиғалар табылмады.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

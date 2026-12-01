@@ -1,0 +1,16 @@
+{% extends "logs/base.html" %}
+
+{% block title %}Сатылым туралы{% endblock %}
+
+{% block content %}
+<h1>Сатылым туралы ақпарат</h1>
+
+<div class="panel">
+    <p><b>Тауар коды:</b> {{ sale.sku }}</p>
+    <p><b>Санаты:</b> {{ sale.category }}</p>
+    <p><b>Сату арнасы:</b> {{ sale.channel }}</p>
+    <p><b>Сатылған күні:</b> {{ sale.sold_at }}</p>
+    <p><b>Саны:</b> {{ sale.qty }}</p>
+    <p><b>Жалпы түсім:</b> {{ sale.amount }}</p>
+</div>
+{% endblock %}
